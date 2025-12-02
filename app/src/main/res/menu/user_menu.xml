@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/action_mail"
+        android:title="Correo" />
+
+    <item
+        android:id="@+id/action_console"
+        android:title="Consola" />
+
+    <item
+        android:id="@+id/action_report"
+        android:title="Reportar usuario" />
+
+    <item
+        android:id="@+id/action_logout"
+        android:title="Cerrar sesión" />
+
+</menu>

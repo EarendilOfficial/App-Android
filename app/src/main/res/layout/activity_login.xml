@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="24dp"
+    android:gravity="center"
+    android:background="#FFEB3B">
+    
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="WebServerApp Login"
+        android:textSize="24dp"
+        android:textColor="#4E7C2A"
+        android:layout_marginBottom="24dp">
+    </TextView>
+
+    <EditText
+        android:id="@+id/etUsername"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="User"
+        android:inputType="textPersonName"
+        android:background="@android:drawable/edit_text"
+        android:padding="8dp"
+        android:textColor="#000000"
+        android:textColorHighlight="#AAAAAA"
+        android:layout_marginBottom="12dp">
+    </EditText>
+
+    <EditText
+        android:id="@+id/etPassword"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Password"
+        android:inputType="textPassword"
+        android:background="@android:drawable/edit_text"
+        android:padding="8dp"
+        android:textColor="#000000"
+        android:layout_marginBottom="20dp">
+    </EditText>
+
+    <Button
+        android:id="@+id/btnLogin"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Login"
+        android:background="@android:drawable/bottom_bar">
+    </Button>
+
+    <TextView
+        android:id="@+id/tvStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="#FF8080"
+        android:layout_marginTop="16dp">
+
+    </TextView>
+
+
+</LinearLayout>
