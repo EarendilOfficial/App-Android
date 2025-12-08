@@ -2,84 +2,162 @@ package com.webserverminecraft.app.ui
 
 import android.content.Intent
 import android.os.Bundle
-import android.view.View
 import android.widget.LinearLayout
 import android.widget.PopupMenu
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
 import com.webserverminecraft.app.R
-import com.webserverminecraft.app.ui.login.LoginActivity // si no quieres logout, puedes borrar esta línea
+import com.webserverminecraft.app.network.Api
+import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
 
-    private lateinit var tvWelcome: TextView
-    private lateinit var tvServerInfo: TextView
     private lateinit var tvAnnouncements: TextView
     private lateinit var tvEvents: TextView
     private lateinit var tvPlayers: TextView
+    private lateinit var btnUser: LinearLayout   // contenedor del botón "Usuario" del menú superior
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main)   // TU XML
+        setContentView(R.layout.activity_main)
 
-        // Referencias a los TextView del dashboard
-        tvWelcome = findViewById(R.id.tvWelcome)
-        tvServerInfo = findViewById(R.id.tvServerInfo)
+        // Vistas que EXISTEN en tu activity_main.xml
         tvAnnouncements = findViewById(R.id.tvAnnouncements)
         tvEvents = findViewById(R.id.tvEvents)
         tvPlayers = findViewById(R.id.tvPlayers)
+        btnUser = findViewById(R.id.btnUser)
 
-        // Mensaje inicial (si mandas el username desde login, lo puedes leer aquí)
-        val username = intent.getStringExtra("username") ?: "Jugador"
-        tvWelcome.text = "Bienvenido, $username"
+        setupUserMenu()
+        loadDashboardData()
+    }
 
-        // Si ya tenías algo como loadDashboard(), aquí lo llamas
-        // loadDashboard()
-
-        // Botón Usuario (el del menú que ya tienes en el XML)
-        val btnUser: LinearLayout = findViewById(R.id.btnUser)
+    /**
+     * Menú del botón "Usuario" (por ahora seguimos usando PopupMenu
+     * para no tocar tu XML; luego, si quieres, lo convertimos a menú fijo).
+     */
+    private fun setupUserMenu() {
         btnUser.setOnClickListener { view ->
-            showUserMenu(view)
+            val popup = PopupMenu(this, view)
+            popup.menuInflater.inflate(R.menu.user_menu, popup.menu)
+
+            popup.setOnMenuItemClickListener { item ->
+                when (item.itemId) {
+                    // Abrir pantalla de reportes
+                    R.id.action_report -> {
+                        startActivity(Intent(this, ReportActivity::class.java))
+                        true
+                    }
+
+                    // Abrir pantalla de usuario / perfil
+                    R.id.action_user -> {
+                        startActivity(Intent(this, UserActivity::class.java))
+                        true
+                    }
+
+                    // (Opcionales) siguen como placeholder
+                    R.id.action_mail -> {
+                        Toast.makeText(this, "Correo (pendiente implementar)", Toast.LENGTH_SHORT).show()
+                        true
+                    }
+                    R.id.action_console -> {
+                        Toast.makeText(this, "Consola (pendiente implementar)", Toast.LENGTH_SHORT).show()
+                        true
+                    }
+                    R.id.action_logout -> {
+                        // Aquí podrías limpiar sesión y regresar al LoginActivity
+                        Toast.makeText(this, "Cerrar sesión (pendiente implementar)", Toast.LENGTH_SHORT).show()
+                        true
+                    }
+
+                    else -> false
+                }
+            }
+
+            popup.show()
         }
     }
 
-    private fun showUserMenu(anchor: View) {
-        val popup = PopupMenu(this, anchor)
-        popup.menuInflater.inflate(R.menu.user_menu, popup.menu)
+    /**
+     * Carga anuncios y eventos para el dashboard.
+     */
+    private fun loadDashboardData() {
+        lifecycleScope.launch {
+            // ---------- ANUNCIOS ----------
+            try {
+                val resAnnouncements = Api.service.getLatestAnnouncements()
 
-        popup.setOnMenuItemClickListener { item ->
-            when (item.itemId) {
-                R.id.action_mail -> {
-                    tvWelcome.text = "Correo"
-                    tvServerInfo.text = "Aquí se mostrarán los mensajes que tengas en el servidor."
-                    tvAnnouncements.text = "No hay correos nuevos."
-                    tvEvents.text = "Sin notificaciones recientes."
+                if (resAnnouncements.isSuccessful) {
+                    val body = resAnnouncements.body()
+                    val posts = body?.posts
+
+                    val text = when {
+                        // Caso normal: viene posts[ ]
+                        !posts.isNullOrEmpty() -> {
+                            posts.joinToString("\n\n") { post ->
+                                val title = post.title ?: ""
+
+                                val content =
+                                    post.contentHTML
+                                        ?: post.textContent
+                                        ?: post.text
+                                        ?: ""
+
+                                if (title.isNotBlank()) "$title\n$content" else content
+                            }
+                        }
+
+                        // Caso alterno: viene solo { title, textContent/contentHTML }
+                        !body?.title.isNullOrBlank()
+                                || !body?.textContent.isNullOrBlank()
+                                || !body?.contentHTML.isNullOrBlank() -> {
+                            val title = body?.title ?: ""
+                            val content = body?.contentHTML ?: body?.textContent ?: ""
+                            if (title.isNotBlank()) "$title\n$content" else content
+                        }
+
+                        else -> "No hay anuncios disponibles en este momento."
+                    }
+
+                    tvAnnouncements.text = text
+                } else {
+                    tvAnnouncements.text = "No se pudieron cargar los anuncios."
                 }
 
-                R.id.action_console -> {
-                    tvWelcome.text = "Consola"
-                    tvServerInfo.text = "Vista de consola del servidor (luego la conectamos al backend)."
-                    tvAnnouncements.text = "Salida de consola..."
-                    tvEvents.text = "Aún no se han enviado comandos."
-                }
-
-                R.id.action_report -> {
-                    tvWelcome.text = "Reportar usuario"
-                    tvServerInfo.text = "Aquí podrás enviar reportes al staff desde la app."
-                    tvAnnouncements.text = "Sin reportes enviados."
-                    tvEvents.text = "Describe el problema en el módulo de reportes (próximamente)."
-                }
-
-                R.id.action_logout -> {
-                    // Si NO quieres manejar logout todavía, puedes comentar este bloque.
-                    val i = Intent(this, LoginActivity::class.java)
-                    i.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-                    startActivity(i)
-                }
+            } catch (e: Exception) {
+                e.printStackTrace()
+                tvAnnouncements.text = "Error de conexión al cargar anuncios."
             }
-            true
-        }
 
-        popup.show()
+            // ---------- EVENTOS ACTIVOS ----------
+            try {
+                val resEvents = Api.service.getActiveEvents()
+
+                if (resEvents.isSuccessful) {
+                    val eventsBody = resEvents.body()
+                    val list = eventsBody?.activeEvents.orEmpty()
+
+                    val textEvents = if (list.isNotEmpty()) {
+                        list.joinToString("\n") { "• $it" }
+                    } else {
+                        "No hay eventos programados."
+                    }
+
+                    tvEvents.text = textEvents
+                } else {
+                    tvEvents.text = "No se pudieron cargar los eventos."
+                }
+
+            } catch (e: Exception) {
+                e.printStackTrace()
+                tvEvents.text = "Error de conexión al cargar eventos."
+            }
+
+            // ---------- JUGADORES ----------
+            // De momento lo dejamos fijo. Si luego conectamos el endpoint
+            // de conteo de usuarios, aquí lo cambiamos.
+            tvPlayers.text = "1"
+        }
     }
 }

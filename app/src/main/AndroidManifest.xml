@@ -33,6 +33,12 @@
             android:name=".ui.MainActivity"
             android:exported="false" />
 
+
+        <activity
+            android:name=".ui.ReportActivity"
+            android:exported="false"
+            android:label="Reportar jugador" />
+
     </application>
 
 </manifest>

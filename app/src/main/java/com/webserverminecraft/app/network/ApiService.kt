@@ -1,32 +1,60 @@
 package com.webserverminecraft.app.network
 
-import com.google.gson.JsonObject
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
 
-data class LoginRequest(
-    val username: String,
-    val password: String
-)
-
-data class LoginResponse(
-    val succesful: Boolean,
-    val reason: String?
-)
-
 interface ApiService {
 
+    // -------- LOGIN --------
     @POST("login")
     suspend fun login(
-        @Body body: LoginRequest
+        @Body request: LoginRequest
     ): Response<LoginResponse>
 
-    // 👇 Estas dos son las que usa tu DashboardActivity
+    // -------- DASHBOARD: Últimos anuncios --------
     @GET("api/get_content_latest")
-    suspend fun getLatestAnnouncements(): Response<JsonObject>
+    suspend fun getLatestAnnouncements(): Response<LatestAnnouncementsResponse>
 
-    @GET("api/get_minecraft_data")
-    suspend fun getMinecraftData(): Response<JsonObject>
+    // -------- DASHBOARD: Eventos activos --------
+    @GET("api/get_active_events")
+    suspend fun getActiveEvents(): Response<ActiveEventsResponse>
+
+    // -------- REPORTES: nombres de jugadores --------
+    @GET("api/get_player_names")
+    suspend fun getPlayerNames(): Response<PlayerNamesResponse>
+
+    // -------- REPORTES: enviar reporte --------
+    @POST("api/sendReport")
+    suspend fun sendReport(
+        @Body request: SendReportRequest
+    ): Response<ReportResponse>
+
+    // ================== A PARTIR DE AQUÍ
+    // ==== SON ENDPOINTS PARA EL FUTURO
+    // ==== (no pasa nada si el backend aún no existe)
+    // ==================
+
+    // -------- CLANES --------
+    @GET("api/clans")
+    suspend fun getClans(): Response<ClansApiResponse>
+
+    @POST("api/clans/update")
+    suspend fun updateClan(
+        @Body request: ClanUpdateRequest
+    ): Response<GenericApiResponse>
+
+    // -------- NOTICIAS (lista separada) --------
+    @GET("api/news")
+    suspend fun getNews(): Response<NewsApiResponse>
+
+    // -------- PERFIL DE USUARIO --------
+    @GET("api/user/profile")
+    suspend fun getUserProfile(): Response<UserProfileApiResponse>
+
+    @POST("api/user/update")
+    suspend fun updateUser(
+        @Body request: UserUpdateRequest
+    ): Response<GenericApiResponse>
 }
