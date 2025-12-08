@@ -13,7 +13,7 @@ object ApiClient {
     //     http://10.0.2.2:3000/
     // - Si usas CELULAR FISICO en la misma red:
     //     http://IP_DE_TU_PC:3000/
-    private const val BASE_URL = "http://10.0.2.2:3001/"
+    private const val BASE_URL = "http://10.0.2.2:6294/"
 
     private val cookieJar = SessionCookieJar()
 

@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="horizontal"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#202020"
+    android:padding="8dp">
+
+    <!-- COLUMNA IZQUIERDA: Buscar jugador -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:background="#303030"
+        android:padding="8dp">
+
+        <TextView
+            android:id="@+id/tvTitlePlayers"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Buscar Jugador"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/etSearchPlayer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:hint="Buscar por nombre..."
+            android:background="#444444"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#AAAAAA"
+            android:padding="8dp" />
+
+        <ListView
+            android:id="@+id/lvPlayers"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:layout_marginTop="8dp"
+            android:dividerHeight="1dp" />
+    </LinearLayout>
+
+    <!-- COLUMNA DERECHA: Detalles del reporte -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="2"
+        android:orientation="vertical"
+        android:background="#252525"
+        android:padding="12dp"
+        android:layout_marginStart="8dp">
+
+        <TextView
+            android:id="@+id/tvReportTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Detalles del Reporte"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="¿Por qué quieres reportar a ese jugador?"
+            android:textColor="#FF9800"
+            android:textSize="14sp" />
+
+        <RadioGroup
+            android:id="@+id/rgReasons"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp">
+
+            <RadioButton
+                android:id="@+id/rbReason1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Acoso / Lenguaje Ofensivo"
+                android:textColor="#FFFFFF" />
+
+            <RadioButton
+                android:id="@+id/rbReason2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Griefing / Destrucción"
+                android:textColor="#FFFFFF" />
+
+            <RadioButton
+                android:id="@+id/rbReason3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Uso de Hacks / Trampas"
+                android:textColor="#FFFFFF" />
+
+            <RadioButton
+                android:id="@+id/rbReason4"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Publicaciones inapropiadas / Imágenes ofensivas"
+                android:textColor="#FFFFFF" />
+
+            <RadioButton
+                android:id="@+id/rbReason5"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Otra razón"
+                android:textColor="#FFFFFF" />
+        </RadioGroup>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Añadir detalles:"
+            android:textColor="#FF9800" />
+
+        <EditText
+            android:id="@+id/etDetails"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:layout_marginTop="4dp"
+            android:background="#3A3A3A"
+            android:gravity="top|start"
+            android:hint="Describe brevemente la situación..."
+            android:textColor="#FFFFFF"
+            android:textColorHint="#AAAAAA"
+            android:padding="8dp"
+            android:inputType="textMultiLine"
+            android:maxLines="6" />
+
+        <Button
+            android:id="@+id/btnSendReport"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Enviar Reporte" />
+    </LinearLayout>
+</LinearLayout>
