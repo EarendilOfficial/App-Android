@@ -2,8 +2,8 @@ package com.webserverminecraft.app.network
 
 import com.google.gson.annotations.SerializedName
 
+// ---------------- LOGIN ----------------
 
-// ---------- LOGIN ----------
 data class LoginRequest(
     val username: String,
     val password: String
@@ -14,78 +14,121 @@ data class LoginResponse(
     val reason: String
 )
 
-// ---------- ANUNCIOS / BLOG ----------
-data class Announcement(
-    val title: String,
-    val content: String,
-    val date: String
-)
+// -------------- DASHBOARD: ANUNCIOS --------------
 
-// Post / anuncio individual del blog
 data class AnnouncementPost(
+    val _id: String? = null,
     val title: String? = null,
-    val subtitle: String? = null,
 
-    // El backend a veces manda contentHTML o textContent
-    @SerializedName("contentHTML")
-    val contentHTML: String? = null,
+    // texto plano del anuncio (lo que ves en Mongo como "textContent")
     @SerializedName("textContent")
     val textContent: String? = null,
 
-    // En otras respuestas puede venir sólo como "text"
-    val text: String? = null,
+    // en otros casos podrían mandar contenido HTML
+    @SerializedName("contentHTML")
+    val contentHTML: String? = null,
 
-    val createdAt: String? = null
+    val stylePreset: String? = null,
+    val author: String? = null
 )
 
-// Respuesta de /api/get_content_latest
 data class LatestAnnouncementsResponse(
     val posts: List<AnnouncementPost>? = null,
+
+    // cuando NO viene "posts", a veces viene solo { title, textContent / contentHTML }
     val title: String? = null,
+
+    @SerializedName("textContent")
+    val textContent: String? = null,
+
     @SerializedName("contentHTML")
     val contentHTML: String? = null
 )
 
-// ---------- EVENTOS ----------
-data class Event(
-    val rank: String? = null,
-    val title: String? = null,
-    val text: String? = null,
-    val description: String? = null
-)
+// -------------- DASHBOARD: EVENTOS --------------
 
 data class ActiveEventsResponse(
-    val events: List<Event>? = null
+    val events: List<String>? = null
 )
 
-// ---------- LISTA DE JUGADORES (REPORTES) ----------
+// -------------- REPORTES: LISTA DE JUGADORES --------------
+
 data class PlayerNamesResponse(
-    val succesful: Boolean,
-    val playersData: List<String>? = null
+    val playersData: List<String> = emptyList()
 )
 
-// ---------- ENVIAR REPORTE ----------
+// -------------- REPORTES: ENVIAR REPORTE --------------
+
 data class SendReportRequest(
     val selectedPlayer: String,
     val reason: Int,
-    val details: String?
+    val details: String? = null
 )
 
-// Respuesta genérica tipo { succesful, reason }
-data class SimpleResponse(
-    val succesful: Boolean,
-    val reason: String
-)
-data class PlayersResponse(
-    @SerializedName("playersData")
-    val playersData: List<String>? = null
-)
-
-// Respuesta específica para /api/sendReport
 data class ReportResponse(
-    @SerializedName("success")
     val success: Boolean,
+    val message: String?
+)
 
-    @SerializedName("message")
-    val message: String
+// -------------- CLANES (placeholders por ahora) --------------
+
+data class ClanSummary(
+    val id: String,
+    val name: String,
+    val membersCount: Int,
+    val wins: Int,
+    val losses: Int
+)
+
+data class ClanDetail(
+    val id: String,
+    val name: String,
+    val description: String? = null,
+    val members: List<String> = emptyList(),
+    val wins: Int = 0,
+    val losses: Int = 0
+)
+
+data class ClansApiResponse(
+    val clans: List<ClanSummary> = emptyList()
+)
+
+data class ClanUpdateRequest(
+    val clanId: String,
+    val name: String? = null,
+    val description: String? = null
+)
+
+// Respuesta genérica simple: éxito + mensaje
+data class GenericApiResponse(
+    val success: Boolean,
+    val message: String?
+)
+
+// -------------- NOTICIAS (lista independiente) --------------
+
+data class NewsItem(
+    val id: String,
+    val title: String,
+    val summary: String,
+    val content: String,
+    val createdAt: String? = null
+)
+
+data class NewsApiResponse(
+    val news: List<NewsItem> = emptyList()
+)
+
+// -------------- PERFIL DE USUARIO --------------
+
+data class UserProfileApiResponse(
+    val username: String,
+    val mail: String?,
+    val mcAccount: String?,
+    val registration_date: String?
+)
+
+data class UserUpdateRequest(
+    val mail: String? = null,
+    val password: String? = null
 )

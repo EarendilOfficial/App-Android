@@ -5,6 +5,11 @@
         android:id="@+id/action_mail"
         android:title="Correo" />
 
+    <!-- Perfil / Usuario -->
+    <item
+        android:id="@+id/action_user"
+        android:title="Usuario" />
+
     <item
         android:id="@+id/action_console"
         android:title="Consola" />
