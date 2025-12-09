@@ -51,28 +51,30 @@ class LoginActivity : AppCompatActivity() {
             try {
                 val response = Api.service.login(LoginRequest(user, pass))
 
-                // 1) ¿El servidor respondió algo?
                 if (!response.isSuccessful) {
                     tvStatus.text = "Error en el servidor: ${response.code()}"
                     return@launch
                 }
 
-                // 2) ¿El JSON venía con datos?
                 val body: LoginResponse? = response.body()
                 if (body == null) {
                     tvStatus.text = "Respuesta vacía del servidor"
                     return@launch
                 }
 
-                // 3) ¿El backend dijo que fue exitoso?
                 if (body.succesful) {
                     tvStatus.text = "Login exitoso"
+
+                    // 🔹 Guardar username en SharedPreferences (opcional, por si lo quieres usar después)
+                    val prefs = getSharedPreferences("session_prefs", MODE_PRIVATE)
+                    prefs.edit()
+                        .putString("username", user)
+                        .apply()
 
                     val intent = Intent(this@LoginActivity, MainActivity::class.java)
                     startActivity(intent)
                     finish()
                 } else {
-                    // Mensaje que VIENE del backend
                     tvStatus.text = body.reason ?: "Usuario o contraseña incorrectos"
                 }
 
@@ -80,5 +82,8 @@ class LoginActivity : AppCompatActivity() {
                 tvStatus.text = "Error de conexión: ${e.localizedMessage}"
             }
         }
+
+        // ❌ IMPORTANTE: ya NO pongas aquí el código de prefs fuera del launch.
+        // Lo dejamos solo dentro del if (body.succesful).
     }
 }

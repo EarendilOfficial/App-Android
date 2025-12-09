@@ -38,6 +38,12 @@
             android:name=".ui.ReportActivity"
             android:exported="false"
             android:label="Reportar jugador" />
+        <activity android:name=".ui.ClansActivity" />
+        <activity android:name=".ui.NewsActivity" />
+        <activity android:name=".ui.UserActivity" />
+        <activity android:name=".ui.ClanDetailActivity" />
+
+
 
     </application>
 

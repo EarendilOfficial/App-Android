@@ -5,7 +5,7 @@
     android:layout_height="match_parent"
     android:padding="24dp"
     android:gravity="center"
-    android:background="#FFEB3B">
+    android:background="#333333">
     
     <TextView
         android:id="@+id/tvTitle"
@@ -13,6 +13,7 @@
         android:layout_height="wrap_content"
         android:text="WebServerApp Login"
         android:textSize="24dp"
+        android:textStyle="bold"
         android:textColor="#4E7C2A"
         android:layout_marginBottom="24dp">
     </TextView>

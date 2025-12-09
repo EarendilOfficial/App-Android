@@ -50,13 +50,14 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Noticias"
+                android:text="Reportes"
                 android:textColor="#FFFFFF"
                 android:textSize="12sp" />
         </LinearLayout>
 
         <LinearLayout
             android:id="@+id/btnSocial"
+            android:visibility="gone"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
@@ -79,6 +80,7 @@
         <LinearLayout
             android:id="@+id/btnDiscussion"
             android:layout_width="0dp"
+            android:visibility="gone"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:gravity="center"
@@ -198,7 +200,7 @@
                         android:id="@+id/tvEvents"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="No hay eventos programados."
+                        android:text="Evento de navidad, se regalaran skins de la temporada, dia 24/12/2025 hora 10:00pm."
                         android:textColor="#FFFFFF"
                         android:textSize="14sp"
                         android:layout_marginTop="4dp" />

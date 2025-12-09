@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="#202020"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Nombre del clan -->
+    <TextView
+        android:id="@+id/txtClanNameDetail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Nombre del clan"
+        android:textColor="#FFFFFF"
+        android:textSize="22sp"
+        android:textStyle="bold" />
+
+    <!-- Líder -->
+    <TextView
+        android:id="@+id/txtClanLeaderDetail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Líder:"
+        android:textColor="#CCCCCC"
+        android:textSize="16sp"
+        android:layout_marginTop="4dp" />
+
+    <!-- Lista de miembros -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Miembros:"
+        android:textColor="#66CCFF"
+        android:textStyle="bold"
+        android:layout_marginTop="16dp" />
+
+    <ListView
+        android:id="@+id/lvClanMembers"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:divider="@android:color/darker_gray"
+        android:dividerHeight="1dp" />
+
+    <!-- Solo líder: cambiar nombre / eliminar miembro -->
+    <EditText
+        android:id="@+id/etNewClanName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Nuevo nombre del clan"
+        android:textColor="#FFFFFF"
+        android:textColorHint="#888888"
+        android:layout_marginTop="8dp" />
+
+    <Button
+        android:id="@+id/btnRenameClan"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Renombrar clan" />
+
+    <Button
+        android:id="@+id/btnRemoveMember"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Eliminar miembro seleccionado"
+        android:layout_marginTop="4dp" />
+
+</LinearLayout>
